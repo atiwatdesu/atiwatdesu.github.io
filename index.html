@@ -518,7 +518,7 @@ if(!calm&&'IntersectionObserver' in window){
  els.forEach(el=>io.observe(el));
  setTimeout(()=>els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}),50);
  const tb=document.querySelector('.tot>b');
- if(tb){const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){io2.disconnect();let n=0;tb.textContent='0';const t=setInterval(()=>{n++;tb.textContent=n<4?String(n):'4+';if(n>=4)clearInterval(t)},160)}},{threshold:.6});io2.observe(tb)}
+ if(tb){let t=null;const io2=new IntersectionObserver(es=>{clearInterval(t);if(es[0].isIntersecting){let n=0;tb.textContent='0';t=setInterval(()=>{n++;tb.textContent=n<4?String(n):'4+';if(n>=4)clearInterval(t)},160)}else{tb.textContent='0'}},{threshold:.6});io2.observe(tb)}
 }
 
 const bar=document.getElementById('bar'),fill=document.getElementById('fill'),why=document.getElementById('why2'),items=[...why.querySelectorAll('.wi')];
