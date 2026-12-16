@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atiwat Phophat</title>
+<meta name="description" content="Atiwat Phophat — Japanese–Thai interpreter (JLPT N2) with 4+ years in manufacturing. 日タイ通訳者・製造業での実務経験4年以上。ล่ามภาษาญี่ปุ่น–ไทย ประสบการณ์ในอุตสาหกรรมการผลิตมากกว่า 4 ปี">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://atiwatdesu.github.io/">
+<meta property="og:title" content="Atiwat Phophat — Japanese–Thai Interpreter">
+<meta property="og:description" content="Japanese–Thai interpreter for manufacturing · JLPT N2 · 4+ years of experience. 日タイ通訳・製造業 ・ ล่ามญี่ปุ่น–ไทย สายการผลิต">
+<meta property="og:image" content="https://atiwatdesu.github.io/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1a5c'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='900' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E9%80%9A%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="https://atiwatdesu.github.io/apple-touch-icon.png">
 <meta name="claude:search" content="A light grey and blue one-page portfolio with a navy hero website for a Japanese–Thai interpreter, switchable between English, Japanese and Thai. A huge name over glowing blue lights with floating Japanese factory words opens onto sections for interpreting services, language levels on a colourful gradient band, an expandable work experience table, education, key contributions, an about-me introduction, skills and contact. Styled like a bold creative agency or freelancer landing page, with drifting gradients, a scrolling name marquee, tilting cards and a scroll-linked timeline.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+Thai:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -114,6 +124,8 @@ html[data-l=en] .name h1>[lang=en],html[data-l=ja] .name h1>[lang=ja],html[data-
     <button id="l-th" data-l="th" aria-pressed="false">ไทย</button>
    </div>
    <a class="cta" href="#contact"><span lang="en">Contact</span><span lang="ja">お問い合わせ</span><span lang="th">ติดต่อ</span></a>
+   <button class="mb" id="mb" aria-expanded="false" aria-controls="mm" aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+   <div class="mm" id="mm" hidden></div>
   </nav>
 
 
@@ -125,6 +137,10 @@ html[data-l=en] .name h1>[lang=en],html[data-l=ja] .name h1>[lang=ja],html[data-
    <p class="sub"><span lang="en">Manufacturing Industry Specialist</span><span lang="ja">製造業専門の通訳</span><span lang="th">ล่ามเฉพาะทางอุตสาหกรรมการผลิต</span></p>
    <p class="desc"><span lang="en">Experienced in bridging communication between Japanese management and Thai production teams.</span><span lang="ja">日本人管理者とタイ人生産チームの橋渡し役として経験を積んできました。</span><span lang="th">มีประสบการณ์เป็นสะพานเชื่อมการสื่อสารระหว่างผู้บริหารชาวญี่ปุ่นกับทีมการผลิตคนไทย</span></p>
    <div class="hl"><span><span lang="en">4+ Years of Experience</span><span lang="ja">実務経験4年以上</span><span lang="th">ประสบการณ์มากกว่า 4 ปี</span></span><span><span lang="en">JLPT N2</span><span lang="ja">JLPT N2</span><span lang="th">JLPT N2</span></span><span><span lang="en">Manufacturing Industry</span><span lang="ja">製造業</span><span lang="th">อุตสาหกรรมการผลิต</span></span><span><span lang="en">Production Interpretation</span><span lang="ja">生産現場の通訳</span><span lang="th">ล่ามสายการผลิต</span></span><span><span lang="en">Cross-Department Communication</span><span lang="ja">部門間コミュニケーション</span><span lang="th">การสื่อสารข้ามแผนก</span></span><span><span lang="en">Technical Terminology</span><span lang="ja">専門用語</span><span lang="th">ศัพท์เทคนิค</span></span></div>
+   <div class="hb">
+    <a class="b1" href="#experience"><span lang="en">View experience</span><span lang="ja">職歴を見る</span><span lang="th">ดูประสบการณ์</span></a>
+    <a class="b2" href="#contact"><span lang="en">Contact me</span><span lang="ja">お問い合わせ</span><span lang="th">ติดต่อผม</span></a>
+   </div>
    <div class="now">
         <span lang="en">Srimahapho, Prachinburi, Thailand</span><span lang="ja">タイ・プラチンブリ県シーマハーポット郡</span><span lang="th">อ.ศรีมหาโพธิ จ.ปราจีนบุรี</span>
    </div>
@@ -367,14 +383,37 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mut);display:flex;f
  <div class="in">
   <h2><span lang="en">Let's work together</span><span lang="ja">お気軽にご連絡ください</span><span lang="th">มาร่วมงานกัน</span></h2>
   <div class="cl">
-   <a href="mailto:atiwatdesu@gmail.com"><small>Email</small><strong>atiwatdesu@gmail.com</strong></a>
+   <span class="em"><a href="mailto:atiwatdesu@gmail.com"><small>Email</small><strong>atiwatdesu@gmail.com</strong></a><button type="button" id="cp" class="cp" data-done=""><span lang="en">Copy</span><span lang="ja">コピー</span><span lang="th">คัดลอก</span></button></span>
    <a href="https://www.linkedin.com/in/atiwat-phophat-577536237/" target="_blank" rel="noopener"><small>LinkedIn</small><strong>Atiwat Phophat</strong></a>
    <a class="dl" href="mailto:atiwatdesu@gmail.com?subject=Resume%20request%20-%20Atiwat%20Phophat"><small><span lang="en">Resume</span><span lang="ja">履歴書・レジュメ</span><span lang="th">เรซูเม่</span></small><strong><span lang="en">Request by email →</span><span lang="ja">メールで請求 →</span><span lang="th">ขอทางอีเมล →</span></strong></a>
   </div>
  </div>
 </section>
+<a href="#top" class="tt" id="tt" aria-label="Back to top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 <footer><span>© 2026 Atiwat Phophat</span><span>アティワット・ポーパット ・ Japanese–Thai Interpreter</span></footer>
 
+<style>
+.mb{display:none;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid #ffffff26;background:#ffffff10;color:#fff;cursor:pointer}
+.mb:focus-visible{outline:2px solid #8ab2f2}
+.mm{position:absolute;left:0;right:0;top:calc(100% + 8px);display:grid;padding:8px;border-radius:14px;background:#0a1a5cf5;border:1px solid #ffffff22;box-shadow:0 16px 40px #00000059}
+.mm[hidden]{display:none}
+.mm a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:10px;color:#fff;text-decoration:none;font-weight:700;font-size:16px}
+.mm a:hover,.mm a:focus-visible{background:#ffffff14;outline:none}
+@media(max-width:860px){.mb{display:grid}nav{position:sticky}}
+.hb{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.hb a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s,background .2s}
+.hb .b1{background:#fff;color:#0a1a5c}
+.hb .b2{border:1px solid #ffffff4d;color:#fff}
+.hb a:hover{transform:translateY(-2px)}.hb .b2:hover{background:#ffffff14}
+.hb a:focus-visible{outline:2px solid #8ab2f2;outline-offset:2px}
+.em{display:inline-flex;align-items:stretch;gap:6px}
+.cp{font:inherit;font-size:13px;font-weight:700;min-width:64px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.cp:hover{border-color:#fff}.cp.ok{background:#2fd17a;border-color:#2fd17a;color:#0a1a5c}
+.tt{position:fixed;right:18px;bottom:18px;z-index:15;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#1840b8;color:#fff;box-shadow:0 8px 24px #0a1a5c59;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
+.tt.on{opacity:1;transform:none;pointer-events:auto}
+@media(max-width:600px){.em{display:flex}.em a{flex:1}.hb a{flex:1;justify-content:center}nav .cta{display:none}footer{padding-bottom:84px}}
+.hb a{white-space:nowrap}
+</style>
 <style>
 @media(max-width:600px){
  .band{padding-top:44px;padding-bottom:44px}
@@ -422,8 +461,13 @@ const place=()=>{const b=btns.find(x=>x.getAttribute('aria-pressed')==='true');i
 const set=l=>{document.documentElement.dataset.l=l;btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));place();try{localStorage.setItem('lang',l)}catch(e){}};
 addEventListener('resize',place);document.fonts&&document.fonts.ready.then(place);
 btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));
+const ok=x=>['en','ja','th'].includes(x);
+let q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
 let s=null;try{s=localStorage.getItem('lang')}catch(e){}
-if(s&&['en','ja','th'].includes(s))set(s);
+let auto='en';try{for(const L of (navigator.languages||[navigator.language])){const c=(L||'').slice(0,2).toLowerCase();if(c==='ja'||c==='th'){auto=c;break}if(c==='en'){break}}}catch(e){}
+set(ok(q)?q:ok(s)?s:auto);
+const gh=/github\.io$/.test(location.hostname);
+btns.forEach(b=>b.addEventListener('click',()=>{if(gh){try{const u=new URL(location.href);u.searchParams.set('lang',b.dataset.l);history.replaceState(null,'',u)}catch(e){}}}));
 place();
 
 /* keep Thai compound words together when lines wrap */
@@ -441,6 +485,19 @@ try{
   n.parentNode.replaceChild(f,n);
  });
 }catch(e){}
+const mb=document.getElementById('mb'),mm=document.getElementById('mm');
+mm.innerHTML=document.querySelector('nav .lk').innerHTML;
+const closeM=()=>{mm.hidden=true;mb.setAttribute('aria-expanded','false')};
+mb.addEventListener('click',e=>{e.stopPropagation();const o=mm.hidden;mm.hidden=!o;mb.setAttribute('aria-expanded',String(o))});
+mm.addEventListener('click',e=>{if(e.target.closest('a'))closeM()});
+document.addEventListener('click',e=>{if(!mm.hidden&&!e.target.closest('nav'))closeM()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+const cp=document.getElementById('cp');
+cp.addEventListener('click',async()=>{const t='atiwatdesu@gmail.com';let done=false;
+ try{await navigator.clipboard.writeText(t);done=true}catch(e){try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();done=document.execCommand('copy');a.remove()}catch(_){}}
+ if(done){const keep=cp.innerHTML;cp.classList.add('ok');cp.textContent='✓';setTimeout(()=>{cp.classList.remove('ok');cp.innerHTML=keep},1600)}});
+const tt=document.getElementById('tt');
+addEventListener('scroll',()=>tt.classList.toggle('on',scrollY>900),{passive:true});
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const bar=document.getElementById('bar'),fill=document.getElementById('fill'),why=document.getElementById('why2'),items=[...why.querySelectorAll('.wi')];
 const onScroll=()=>{
