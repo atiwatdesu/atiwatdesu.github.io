@@ -383,7 +383,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mut);display:flex;f
  <div class="in">
   <h2><span lang="en">Let's work together</span><span lang="ja">お気軽にご連絡ください</span><span lang="th">มาร่วมงานกัน</span></h2>
   <div class="cl">
-   <a href="mailto:atiwatdesu@gmail.com" class="ema" draggable="false"><small>Email</small><strong>atiwatdesu@gmail.com</strong></a>
+   <a href="mailto:atiwatdesu@gmail.com" class="ema" id="ema" draggable="false" title="Click to copy"><small><span class="l0">Email · <span lang="en">click to copy</span><span lang="ja">クリックでコピー</span><span lang="th">กดเพื่อคัดลอก</span></span><span class="l1"><span lang="en">Copied ✓</span><span lang="ja">コピーしました ✓</span><span lang="th">คัดลอกแล้ว ✓</span></span></small><strong>atiwatdesu@gmail.com</strong></a>
    <a href="https://www.linkedin.com/in/atiwat-phophat-577536237/" target="_blank" rel="noopener"><small>LinkedIn</small><strong>Atiwat Phophat</strong></a>
    <a class="dl" href="mailto:atiwatdesu@gmail.com?subject=Resume%20request%20-%20Atiwat%20Phophat"><small><span lang="en">Resume</span><span lang="ja">履歴書・レジュメ</span><span lang="th">เรซูเม่</span></small><strong><span lang="en">Request by email →</span><span lang="ja">メールで請求 →</span><span lang="th">ขอทางอีเมล →</span></strong></a>
   </div>
@@ -407,6 +407,8 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mut);display:flex;f
 .hb a:hover{transform:translateY(-2px)}.hb .b2:hover{background:#ffffff14}
 .hb a:focus-visible{outline:2px solid #8ab2f2;outline-offset:2px}
 .ema,.ema *{user-select:text;-webkit-user-select:text;-webkit-user-drag:none}
+.ema .l1{display:none}.ema.ok .l0{display:none}.ema.ok .l1{display:inline;color:#2fd17a;font-weight:700}
+.ema.ok{border-color:#2fd17a!important}
 .cp{font:inherit;font-size:13px;font-weight:700;min-width:64px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .cp:hover{border-color:#fff}.cp.ok{background:#2fd17a;border-color:#2fd17a;color:#0a1a5c}
 .tt{position:fixed;right:18px;bottom:18px;z-index:15;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#1840b8;color:#fff;box-shadow:0 8px 24px #0a1a5c59;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
@@ -492,6 +494,14 @@ mb.addEventListener('click',e=>{e.stopPropagation();const o=mm.hidden;mm.hidden=
 mm.addEventListener('click',e=>{if(e.target.closest('a'))closeM()});
 document.addEventListener('click',e=>{if(!mm.hidden&&!e.target.closest('nav'))closeM()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+const ema=document.getElementById('ema');
+ema.addEventListener('click',async e=>{
+ e.preventDefault();
+ if(String(getSelection()).length)return;
+ const t='atiwatdesu@gmail.com';let done=false;
+ try{await navigator.clipboard.writeText(t);done=true}catch(_){try{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();done=document.execCommand('copy');a.remove()}catch(__){}}
+ if(done){ema.classList.add('ok');clearTimeout(ema._t);ema._t=setTimeout(()=>ema.classList.remove('ok'),1800)}else{location.href='mailto:'+t}
+});
 const tt=document.getElementById('tt');
 addEventListener('scroll',()=>tt.classList.toggle('on',scrollY>900),{passive:true});
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
