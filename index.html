@@ -16,6 +16,12 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;color:var(--ink);font:16px/1.6 Archivo,"Noto Sans JP","Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
 html[data-l=ja] body{font-family:Archivo,"Noto Sans JP",system-ui,sans-serif}
 html[data-l=th] body{font-family:Archivo,"Noto Sans Thai",system-ui,sans-serif}
+h1,h2,h3,.lt,.sub{text-wrap:balance}
+p,li,.desc,.ds,.c{text-wrap:pretty}
+html[data-l=th] body{line-height:1.7}
+body [lang=th]{overflow-wrap:anywhere}
+.nw{white-space:nowrap}
+body [lang=ja]{word-break:auto-phrase;line-break:strict}
 body [lang=en],body [lang=ja],body [lang=th]{display:none}
 html[data-l=en] body [lang=en],html[data-l=ja] body [lang=ja],html[data-l=th] body [lang=th]{display:revert}
 h1,h2,h3{margin:0;line-height:1.05}
@@ -381,6 +387,22 @@ btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.l)));
 let s=null;try{s=localStorage.getItem('lang')}catch(e){}
 if(s&&['en','ja','th'].includes(s))set(s);
 place();
+
+/* keep Thai compound words together when lines wrap */
+try{
+ const seg=new Intl.Segmenter('th',{granularity:'word'});
+ const P=new Set(['การ','ความ','ผู้','ชาว','ภาษา','ฝ่าย','สาย','นัก','ประจำ','หน้า','เครื่อง','ซ่อม','ศัพท์','สถาน','มัธยม','ระดับ','อุตสาหกรรม','บริษัท','ทีม','งาน','ข้าม','มาก','ทั้ง','เป็น','รวม','ตั้งแต่','ใน','ของ','กับ','โดย','อย่าง','เพื่อ']);
+ const th=/[\u0E00-\u0E7F]/;
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>th.test(n.data)&&n.parentElement&&n.parentElement.closest('[lang=th]')&&!n.parentElement.closest('h1,script,style,.kj')?1:2});
+ const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ nodes.forEach(n=>{
+  const s=[...seg.segment(n.data)].map(x=>x.segment),out=[];
+  for(let i=0;i<s.length;i++){let g=s[i];while(P.has(s[i])&&i+1<s.length&&th.test(s[i+1])){i++;g+=s[i]}out.push(g)}
+  const f=document.createDocumentFragment();
+  out.forEach(g=>{if(th.test(g)&&g.length>1&&!/\s/.test(g)){const sp=document.createElement('span');sp.className='nw';sp.textContent=g;f.appendChild(sp)}else f.appendChild(document.createTextNode(g))});
+  n.parentNode.replaceChild(f,n);
+ });
+}catch(e){}
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const bar=document.getElementById('bar'),fill=document.getElementById('fill'),why=document.getElementById('why2'),items=[...why.querySelectorAll('.wi')];
 const onScroll=()=>{
