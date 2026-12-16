@@ -134,13 +134,7 @@ html[data-l=en] .name h1>[lang=en],html[data-l=ja] .name h1>[lang=ja],html[data-
    <div class="kj" aria-hidden="true"><span style="--s:96px;--x:24%;--y:10%;--o:0.95;--d:7.4s;--dl:-1.0s;--r:8deg">生産</span><span style="--s:64px;--x:58%;--y:4%;--o:0.8;--d:8.9s;--dl:-0.9s;--r:-8deg">品質</span><span style="--s:44px;--x:30%;--y:62%;--o:0.55;--d:8.4s;--dl:-9.2s;--r:-8deg">現場</span><span style="--s:38px;--x:78%;--y:40%;--o:0.6;--d:7.3s;--dl:-5.4s;--r:4deg">設備</span><span style="--s:30px;--x:12%;--y:70%;--o:0.45;--d:10.7s;--dl:-8.3s;--r:4deg">保全</span><span style="--s:52px;--x:66%;--y:78%;--o:0.7;--d:7.3s;--dl:-9.3s;--r:4deg">改善</span><span style="--s:28px;--x:90%;--y:14%;--o:0.4;--d:10.8s;--dl:-1.9s;--r:4deg">5S</span><span style="--s:34px;--x:40%;--y:30%;--o:0.5;--d:7.7s;--dl:-8.7s;--r:4deg">検査</span><span style="--s:70px;--x:72%;--y:58%;--o:0.35;--d:6.5s;--dl:-6.1s;--r:8deg">不良</span><span style="--s:56px;--x:22%;--y:40%;--o:0.3;--d:9.0s;--dl:-1.8s;--r:8deg">段取り</span><span style="--s:26px;--x:50%;--y:90%;--o:0.45;--d:7.7s;--dl:-9.4s;--r:4deg">工程</span><span style="--s:22px;--x:6%;--y:92%;--o:0.35;--d:6.0s;--dl:-2.9s;--r:4deg">安全第一</span><span style="--s:20px;--x:70%;--y:2%;--o:0.3;--d:11.1s;--dl:-5.1s;--r:8deg">稼働率</span><span style="--s:24px;--x:30%;--y:6%;--o:0.4;--d:8.5s;--dl:-2.9s;--r:8deg">量産</span></div>
   </div>
   <div class="meta">
-   <p class="sub"><span lang="en">Manufacturing Industry Specialist</span><span lang="ja">製造業専門の通訳</span><span lang="th">ล่ามเฉพาะทางอุตสาหกรรมการผลิต</span></p>
    <p class="desc"><span lang="en">Experienced in bridging communication between Japanese management and Thai production teams.</span><span lang="ja">日本人管理者とタイ人生産チームの橋渡し役として経験を積んできました。</span><span lang="th">มีประสบการณ์เป็นสะพานเชื่อมการสื่อสารระหว่างผู้บริหารชาวญี่ปุ่นกับทีมการผลิตคนไทย</span></p>
-   <div class="hl"><span><span lang="en">4+ Years of Experience</span><span lang="ja">実務経験4年以上</span><span lang="th">ประสบการณ์มากกว่า 4 ปี</span></span><span><span lang="en">JLPT N2</span><span lang="ja">JLPT N2</span><span lang="th">JLPT N2</span></span><span><span lang="en">Manufacturing Industry</span><span lang="ja">製造業</span><span lang="th">อุตสาหกรรมการผลิต</span></span><span><span lang="en">Production Interpretation</span><span lang="ja">生産現場の通訳</span><span lang="th">ล่ามสายการผลิต</span></span><span><span lang="en">Cross-Department Communication</span><span lang="ja">部門間コミュニケーション</span><span lang="th">การสื่อสารข้ามแผนก</span></span><span><span lang="en">Technical Terminology</span><span lang="ja">専門用語</span><span lang="th">ศัพท์เทคนิค</span></span></div>
-   <div class="hb">
-    <a class="b1" href="#experience"><span lang="en">View experience</span><span lang="ja">職歴を見る</span><span lang="th">ดูประสบการณ์</span></a>
-    <a class="b2" href="#contact"><span lang="en">Contact me</span><span lang="ja">お問い合わせ</span><span lang="th">ติดต่อผม</span></a>
-   </div>
    <div class="now">
         <span lang="en">Srimahapho, Prachinburi, Thailand</span><span lang="ja">タイ・プラチンブリ県シーマハーポット郡</span><span lang="th">อ.ศรีมหาโพธิ จ.ปราจีนบุรี</span>
    </div>
@@ -492,7 +486,7 @@ try{
  });
 }catch(e){}
 const mb=document.getElementById('mb'),mm=document.getElementById('mm');
-mm.innerHTML=document.querySelector('nav .lk').innerHTML;
+mm.innerHTML=document.querySelector('nav .lk').innerHTML+'<a href="#contact">'+document.querySelector('nav .cta').innerHTML+'</a>';
 const closeM=()=>{mm.hidden=true;mb.setAttribute('aria-expanded','false')};
 mb.addEventListener('click',e=>{e.stopPropagation();const o=mm.hidden;mm.hidden=!o;mb.setAttribute('aria-expanded',String(o))});
 mm.addEventListener('click',e=>{if(e.target.closest('a'))closeM()});
