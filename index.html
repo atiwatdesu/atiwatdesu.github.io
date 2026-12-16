@@ -383,7 +383,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mut);display:flex;f
  <div class="in">
   <h2><span lang="en">Let's work together</span><span lang="ja">お気軽にご連絡ください</span><span lang="th">มาร่วมงานกัน</span></h2>
   <div class="cl">
-   <span class="em"><a href="mailto:atiwatdesu@gmail.com"><small>Email</small><strong>atiwatdesu@gmail.com</strong></a><button type="button" id="cp" class="cp" data-done=""><span lang="en">Copy</span><span lang="ja">コピー</span><span lang="th">คัดลอก</span></button></span>
+   <a href="mailto:atiwatdesu@gmail.com" class="ema" draggable="false"><small>Email</small><strong>atiwatdesu@gmail.com</strong></a>
    <a href="https://www.linkedin.com/in/atiwat-phophat-577536237/" target="_blank" rel="noopener"><small>LinkedIn</small><strong>Atiwat Phophat</strong></a>
    <a class="dl" href="mailto:atiwatdesu@gmail.com?subject=Resume%20request%20-%20Atiwat%20Phophat"><small><span lang="en">Resume</span><span lang="ja">履歴書・レジュメ</span><span lang="th">เรซูเม่</span></small><strong><span lang="en">Request by email →</span><span lang="ja">メールで請求 →</span><span lang="th">ขอทางอีเมล →</span></strong></a>
   </div>
@@ -406,12 +406,12 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mut);display:flex;f
 .hb .b2{border:1px solid #ffffff4d;color:#fff}
 .hb a:hover{transform:translateY(-2px)}.hb .b2:hover{background:#ffffff14}
 .hb a:focus-visible{outline:2px solid #8ab2f2;outline-offset:2px}
-.em{display:inline-flex;align-items:stretch;gap:6px}
+.ema,.ema *{user-select:text;-webkit-user-select:text;-webkit-user-drag:none}
 .cp{font:inherit;font-size:13px;font-weight:700;min-width:64px;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 .cp:hover{border-color:#fff}.cp.ok{background:#2fd17a;border-color:#2fd17a;color:#0a1a5c}
 .tt{position:fixed;right:18px;bottom:18px;z-index:15;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#1840b8;color:#fff;box-shadow:0 8px 24px #0a1a5c59;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s}
 .tt.on{opacity:1;transform:none;pointer-events:auto}
-@media(max-width:600px){.em{display:flex}.em a{flex:1}.hb a{flex:1;justify-content:center}nav .cta{display:none}footer{padding-bottom:84px}}
+@media(max-width:600px){.hb a{flex:1;justify-content:center}nav .cta{display:none}footer{padding-bottom:84px}}
 .hb a{white-space:nowrap}
 </style>
 <style>
@@ -492,10 +492,6 @@ mb.addEventListener('click',e=>{e.stopPropagation();const o=mm.hidden;mm.hidden=
 mm.addEventListener('click',e=>{if(e.target.closest('a'))closeM()});
 document.addEventListener('click',e=>{if(!mm.hidden&&!e.target.closest('nav'))closeM()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
-const cp=document.getElementById('cp');
-cp.addEventListener('click',async()=>{const t='atiwatdesu@gmail.com';let done=false;
- try{await navigator.clipboard.writeText(t);done=true}catch(e){try{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();done=document.execCommand('copy');a.remove()}catch(_){}}
- if(done){const keep=cp.innerHTML;cp.classList.add('ok');cp.textContent='✓';setTimeout(()=>{cp.classList.remove('ok');cp.innerHTML=keep},1600)}});
 const tt=document.getElementById('tt');
 addEventListener('scroll',()=>tt.classList.toggle('on',scrollY>900),{passive:true});
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
