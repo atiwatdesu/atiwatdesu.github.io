@@ -53,7 +53,7 @@ a{color:inherit}
 #bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--red),var(--yel));z-index:20}
 nav{position:sticky;top:12px;z-index:9;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#ffffff14;border:1px solid #ffffff22;box-shadow:0 6px 24px #00000026;border-radius:14px;padding:10px 12px 10px 20px;backdrop-filter:blur(10px)}
 nav b{font-weight:800;font-stretch:110%;font-size:18px;margin-inline-end:auto;letter-spacing:.01em;white-space:nowrap}
-nav .lk{display:flex;gap:4px;padding-inline-end:14px;margin-inline-end:2px;border-inline-end:1px solid #ffffff26}
+nav .lk{flex:1;display:flex;justify-content:space-between;gap:4px;padding-inline-end:14px;margin-inline-end:2px;border-inline-end:1px solid #ffffff26}
 nav .lk a{position:relative;text-decoration:none;font-size:14px;font-weight:600;color:#dbe4fb;padding:8px 12px;border-radius:8px;transition:color .2s,background .2s}
 nav .lk a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;border-radius:2px;background:#8ab2f2;transform:scaleX(0);transform-origin:left;transition:transform .25s}
 nav .lk a:hover,nav .lk a.on{color:#fff;background:#ffffff0f}
@@ -68,8 +68,8 @@ nav .lk a:hover::after,nav .lk a.on::after{transform:scaleX(1)}
 .cta::after{content:"→";transition:transform .2s}
 .cta:hover{transform:translateY(-1px);box-shadow:0 10px 24px #2f6fe880,inset 0 1px 0 #ffffff33}
 .cta:hover::after{transform:translateX(3px)}
-@media(max-width:860px){nav .lk{display:none}}
-@media(max-width:520px){nav .cta{display:none}nav{padding-inline-start:16px}}
+@media(max-width:860px){nav .lk{display:none}nav{justify-content:space-between}}
+@media(max-width:520px){nav{padding-inline-start:12px}}
 .meta{position:relative;z-index:1;display:grid;gap:12px;justify-items:start;margin-top:clamp(24px,3vw,36px);max-width:760px}
 .meta p{margin:0}
 .meta .sub{font-size:clamp(20px,2.4vw,28px);font-weight:800;font-stretch:108%;color:#8ab2f2}
@@ -100,11 +100,10 @@ html[data-l=en] .name h1>[lang=en],html[data-l=ja] .name h1>[lang=ja],html[data-
 <header class="band hero" id="top">
  <div class="in">
   <nav>
-   <b><span lang="en">Japanese–Thai Interpreter</span><span lang="ja">日タイ通訳者</span><span lang="th">ล่ามญี่ปุ่น–ไทย</span></b>
    <div class="lk">
+    <a href="#about"><span lang="en">About</span><span lang="ja">自己紹介</span><span lang="th">เกี่ยวกับผม</span></a>
     <a href="#services"><span lang="en">Services</span><span lang="ja">業務内容</span><span lang="th">งานที่ทำ</span></a>
     <a href="#experience"><span lang="en">Experience</span><span lang="ja">職歴</span><span lang="th">ประสบการณ์</span></a>
-    <a href="#about"><span lang="en">About</span><span lang="ja">自己紹介</span><span lang="th">เกี่ยวกับผม</span></a>
     <a href="#why"><span lang="en">Contributions</span><span lang="ja">主な貢献</span><span lang="th">บทบาทหลัก</span></a>
     <a href="#skills"><span lang="en">Skills</span><span lang="ja">スキル</span><span lang="th">ทักษะ</span></a>
    </div>
