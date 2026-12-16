@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a1a5c'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='900' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E9%80%9A%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="https://atiwatdesu.github.io/apple-touch-icon.png">
-<meta name="claude:search" content="A light grey and blue one-page portfolio with a navy hero website for a Japanese–Thai interpreter, switchable between English, Japanese and Thai. A huge name over glowing blue lights with floating Japanese factory words opens onto sections for interpreting services, language levels on a colourful gradient band, an expandable work experience table, education, key contributions, an about-me introduction, skills and contact. Styled like a bold creative agency or freelancer landing page, with drifting gradients, a scrolling name marquee, tilting cards and a scroll-linked timeline.">
+<meta name="claude:search" content="A light grey and blue one-page portfolio with a navy hero website for a Japanese–Thai interpreter, switchable between English, Japanese and Thai. A huge name over glowing blue lights with floating Japanese factory words opens onto sections for interpreting services, language levels on a colourful gradient band, an expandable work experience table, education, key contributions, an about-me introduction, skills and contact. Styled like a bold creative agency or freelancer landing page, with scroll-in reveals, a counting-up figure, drifting gradients, a scrolling name marquee, tilting cards and a scroll-linked timeline.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+Thai:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -455,6 +455,10 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mut);display:flex;f
  footer{flex-direction:column}
 }
 </style>
+<style>
+.rv{opacity:0;translate:0 26px;transition:opacity .7s cubic-bezier(.2,.7,.2,1),translate .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--dd,0ms)}
+.rv.in{opacity:1;translate:0 0}
+</style>
 <script>
 {
 const btns=[...document.querySelectorAll('.sw button')];
@@ -505,6 +509,18 @@ ema.addEventListener('click',async e=>{
 const tt=document.getElementById('tt');
 addEventListener('scroll',()=>tt.classList.toggle('on',scrollY>900),{passive:true});
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* scroll reveal + count-up */
+if(!calm&&'IntersectionObserver' in window){
+ const groups=[['section h2',0],['.ab .lead,.ab p',90],['.svc>div',90],['.lgc>div',90],['.tot',0],['.tbl>details,.tbl>.sr',70],['.edu h3',0],['.wi',90],['.sk>div',120],['.chips>span',35],['.cl>a',90]];
+ const els=[];
+ groups.forEach(([sel,step])=>{const byParent=new Map();document.querySelectorAll(sel).forEach(el=>{if(el.closest('.hero'))return;const k=el.parentElement;const n=byParent.get(k)||0;byParent.set(k,n+1);el.style.setProperty('--dd',Math.min(n*step,600)+'ms');el.classList.add('rv');els.push(el)})});
+ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+ els.forEach(el=>io.observe(el));
+ setTimeout(()=>els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('in')}),50);
+ const tb=document.querySelector('.tot>b');
+ if(tb){const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){io2.disconnect();let n=0;tb.textContent='0';const t=setInterval(()=>{n++;tb.textContent=n<4?String(n):'4+';if(n>=4)clearInterval(t)},160)}},{threshold:.6});io2.observe(tb)}
+}
+
 const bar=document.getElementById('bar'),fill=document.getElementById('fill'),why=document.getElementById('why2'),items=[...why.querySelectorAll('.wi')];
 const onScroll=()=>{
  const d=document.documentElement,m=d.scrollHeight-innerHeight;bar.style.transform='scaleX('+(m>0?scrollY/m:0)+')';
