@@ -342,7 +342,7 @@ html[data-l=en] .gal figcaption>[lang=en],html[data-l=ja] .gal figcaption>[lang=
 @keyframes lbf{from{opacity:0}}
 #lb .lbw{max-width:min(90vw,920px);padding:0 64px}
 #lb img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;margin:0 auto;border-radius:10px;box-shadow:0 20px 60px #00000059;user-select:none;-webkit-user-drag:none}
-#lb.cl::backdrop{animation:lbo .38s ease forwards}
+#lb.cl::backdrop{animation:lbo .3s ease forwards}
 @keyframes lbo{to{opacity:0}}
 #lb .x,#lb .lv,#lb .lbc,#lb p{transition:opacity .2s,background .2s,color .2s}
 #lb.cl .x,#lb.cl .lv,#lb.cl .lbc,#lb.cl p{opacity:0}
@@ -386,7 +386,7 @@ const flip=rev=>{const th=btns[cur].querySelector('img');if(calm||!im.animate)re
   {transformOrigin:'0 0',transform:'none',clipPath:'inset(0% 0% 0% 0% round 10px)',boxShadow:'0 20px 60px #00000059'}];
  return im.animate(rev?k.reverse():k,{duration:rev?380:460,easing:'cubic-bezier(.2,.7,.2,1)',fill:rev?'forwards':'none'}).finished.catch(()=>{})};
 const open=async i=>{set(i);d.showModal();try{await im.decode()}catch(e){}await flip(false)};
-const close=async()=>{if(busy)return;busy=true;d.classList.add('cl');await flip(true);d.close();d.classList.remove('cl');im.getAnimations().forEach(x=>x.cancel());busy=false};
+const close=async()=>{if(busy)return;busy=true;d.classList.add('cl');if(!calm&&im.animate)await im.animate([{opacity:1},{opacity:0}],{duration:300,easing:'ease',fill:'forwards'}).finished.catch(()=>{});d.close();d.classList.remove('cl');im.getAnimations().forEach(x=>x.cancel());busy=false};
 const go=async dir=>{if(busy)return;if(calm||!im.animate){set(cur+dir);return}busy=true;
  await im.animate([{transform:'none',opacity:1},{transform:'translateX('+(-dir*48)+'px)',opacity:0}],{duration:170,easing:'ease-in',fill:'forwards'}).finished.catch(()=>{});
  set(cur+dir);try{await im.decode()}catch(e){}im.getAnimations().forEach(x=>x.cancel());
