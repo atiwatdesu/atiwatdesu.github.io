@@ -323,18 +323,19 @@ html[data-l=ja] .ab p,html[data-l=ja] .ab .lead{line-height:1.8}
 .wi p{margin:0;font-size:14px;color:var(--sub)}
 </style>
 <style>
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,18px);margin:0;padding:0;list-style:none}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,14px);max-width:840px;margin:0;padding:0;list-style:none}
 .gal>li{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .3s,box-shadow .3s}
 .gal>li:hover{transform:translateY(-3px);box-shadow:0 12px 26px #0a1a5c1a}
 .gal figure{margin:0}
 .gal button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;overflow:hidden}
-.gal img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;transition:transform .5s ease}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease}
 .gal button:hover img,.gal button:focus-visible img{transform:scale(1.03)}
-.gal figcaption{padding:12px 14px 14px;font-size:13.5px;font-weight:600;line-height:1.45;color:var(--sub)}
-.gal figcaption small{display:block;margin-bottom:3px;font-size:14.5px;font-weight:800;font-stretch:110%;color:var(--ink)}
-.gnote{margin:12px 0 0;font-size:12.5px;color:var(--mut)}
+.gal figcaption{padding:9px 12px 11px;font-size:12.5px;font-weight:600;line-height:1.4;color:var(--sub)}
+html[data-l=en] .gal figcaption>[lang=en],html[data-l=ja] .gal figcaption>[lang=ja],html[data-l=th] .gal figcaption>[lang=th]{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+.gal figcaption small{display:block;margin-bottom:1px;font-size:13.5px;font-weight:800;font-stretch:110%;color:var(--ink)}
+.gnote{margin:10px 0 0;font-size:12.5px;color:var(--mut)}
 @media(max-width:980px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.gal{gap:10px}.gal figcaption{padding:9px 10px 11px;font-size:12px}.gal figcaption small{font-size:13px}}
+@media(max-width:520px){.gal{gap:10px}.gal figcaption{padding:8px 10px 10px;font-size:11.5px}.gal figcaption small{font-size:12.5px}}
 #lb{padding:0;border:0;background:transparent;max-width:min(92vw,900px);max-height:92vh}
 #lb::backdrop{background:#0a1a5ce6}
 #lb img{display:block;width:100%;height:auto;max-height:84vh;object-fit:contain;border-radius:10px}
