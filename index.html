@@ -46,6 +46,7 @@ a{color:inherit}
 .trest.cur::before{content:"";display:inline-block;width:2px;height:.95em;margin-right:-2px;vertical-align:-.12em;background:#2f6fe8;animation:tcur .55s steps(1) infinite}
 @keyframes tcur{50%{opacity:0}}
 html.tyon .ln>span{animation:none!important}
+html.tyon:not(.tyready) .name h1,html.tyon:not(.tyready) .hero .meta,html.tyon:not(.tyready) section .in{visibility:hidden}
 
 /* faint big plane gliding behind the business-trip list when the Yutaka row opens */
 .act.trip{position:relative;isolation:isolate}
@@ -211,9 +212,9 @@ html[data-l=ja] .ab p,html[data-l=ja] .ab .lead{line-height:1.8}
 .phw .ph,.phw.otw .ph{position:relative;z-index:1;border:4px solid #fff;outline:0;box-shadow:none}
 .phw .phg,.phw .otl{z-index:2}
 @media(max-width:820px){.phw::before,.phw.otw::before{inset:0;box-shadow:0 0 14px 4px #2f6fe8b3,0 0 32px 10px #2f6fe84d}.phw .ph,.phw.otw .ph{border-width:3px}}
-.phw::before,.phw.otw::before{animation:phglow 2.4s ease-in-out infinite}
-@keyframes phglow{0%,100%{box-shadow:0 0 12px 2px #2f6fe880,0 0 30px 8px #2f6fe826}50%{box-shadow:0 0 26px 8px #2f6fe8cc,0 0 70px 24px #2f6fe859}}
-@media(max-width:820px){@keyframes phglow{0%,100%{box-shadow:0 0 8px 1px #2f6fe880,0 0 18px 5px #2f6fe826}50%{box-shadow:0 0 16px 5px #2f6fe8cc,0 0 40px 14px #2f6fe859}}}
+.phw::before,.phw.otw::before{box-shadow:0 0 26px 8px #2f6fe8cc,0 0 70px 24px #2f6fe859;will-change:opacity;animation:phglow 2.4s ease-in-out infinite}
+@keyframes phglow{0%,100%{opacity:.4}50%{opacity:1}}
+@media(max-width:820px){.phw::before,.phw.otw::before{box-shadow:0 0 16px 5px #2f6fe8cc,0 0 40px 14px #2f6fe859}}
 @media(prefers-reduced-motion:reduce){.phw::before,.phw.otw::before{animation:none}}
 </style>
 <script>
@@ -237,6 +238,7 @@ const play=(el,ms)=>{hide(el);const L=el._ty.filter(vis),tot=L.reduce((a,en)=>a+
   L.forEach(en=>{const kk=Math.min(en.g.length,rem);rem-=kk;setK(en,kk);if(en.r)en.r.classList.remove('cur')});
   if(k<tot){const c=L.find(en=>en.r);if(c)c.r.classList.add('cur');el._tt=requestAnimationFrame(step)}};el._tt=requestAnimationFrame(step)};
 window.__type={prep,hide,play};
+const boot=()=>{
 // hero: name then tagline, on load
 const h1=document.querySelector('.name h1'),ds=document.querySelector('.hero .desc');
 const heroLen=()=>len(h1);
@@ -265,11 +267,14 @@ const initSections=()=>{
  // text inside rows that open with + : type it when the row opens
  document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;if(d._typed)return;d._typed=1;items.filter(e=>d.contains(e)&&!e.closest('summary')).forEach((e,i)=>{e._on=1;io.unobserve(e);hide(e);e._dl=setTimeout(()=>play(e,e._ms),i*110)})}));
  window.__tyItems=items};
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initSections);else initSections();
+initSections();
 // language switch: retype the name and whatever is on screen, prepare the rest
 document.querySelectorAll('.sw button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{
  [h1,ds,nw].forEach(e=>e&&finish(e));HT.forEach(clearTimeout);
  items.forEach(e=>{if(e._on)finish(e);else hide(e)})},60)));
+document.documentElement.classList.add('tyready')};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+setTimeout(()=>document.documentElement.classList.add('tyready'),2000);
 })();
 </script>
 <section class="band" id="about" style="background:#ffffff">
