@@ -597,6 +597,7 @@ if(!calm&&'IntersectionObserver' in window){
  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('shown');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
  els.forEach(el=>io.observe(el));
  setTimeout(()=>els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('shown')}),50);
+ const gl=[...document.querySelectorAll('.gal>li')];if(gl.length){const io3=new IntersectionObserver(es=>es.forEach(en=>{if(en.intersectionRatio>=.08)en.target.classList.add('shown');else if(!en.isIntersecting)en.target.classList.remove('shown')}),{threshold:[0,.08]});gl.forEach(el=>{io.unobserve(el);io3.observe(el)})}
  const tb=document.querySelector('.tot>b');
  if(tb){let t=null;const io2=new IntersectionObserver(es=>{clearInterval(t);if(es[0].isIntersecting){let n=0;tb.textContent='0';t=setInterval(()=>{n++;tb.textContent=n<4?String(n):'4+';if(n>=4)clearInterval(t)},160)}else{tb.textContent='0'}},{threshold:.6});io2.observe(tb)}
 }
