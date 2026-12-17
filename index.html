@@ -41,10 +41,9 @@ a{color:inherit}
 .in{max-width:1080px;margin:0 auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
-/* typewriter text */
-.tch.h{opacity:0}
-.tch.cur{position:relative}
-.tch.cur::after{content:"";position:absolute;right:-.08em;top:.08em;bottom:.08em;width:.07em;min-width:2px;background:currentColor;animation:tcur .55s steps(1) infinite}
+/* typewriter text: the not-yet-typed rest is invisible but keeps its space */
+.trest{color:transparent!important;-webkit-text-fill-color:transparent}
+.trest.cur::before{content:"";display:inline-block;width:2px;height:.95em;margin-right:-2px;vertical-align:-.12em;background:#2f6fe8;animation:tcur .55s steps(1) infinite}
 @keyframes tcur{50%{opacity:0}}
 html.tyon .ln>span{animation:none!important}
 
@@ -220,25 +219,32 @@ html[data-l=ja] .ab p,html[data-l=ja] .ab .lead{line-height:1.8}
 <script>
 (()=>{const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(calm)return;document.documentElement.classList.add('tyon');
 const seg=t=>window.Intl&&Intl.Segmenter?[...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(t)].map(x=>x.segment):[...t];
-// wrap only the text that is visible right now (the current language), one span per character
-const prep=el=>{el._ch=el._ch||[];const nodes=[],w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
- while(w.nextNode()){const n=w.currentNode,p=n.parentElement;if(!n.nodeValue.trim()||p.classList.contains('tch')||!p.getClientRects().length)continue;nodes.push(n)}
- nodes.forEach(n=>{const f=document.createDocumentFragment();seg(n.nodeValue).forEach(g=>{const c=document.createElement('span');c.className='tch';c.textContent=g;f.append(c);el._ch.push(c)});n.replaceWith(f)});return el._ch};
-const hide=el=>{cancelAnimationFrame(el._tt);clearTimeout(el._dl);prep(el).forEach(c=>{c.classList.add('h');c.classList.remove('cur')})};
+// Each visible text node is typed by splitting it in two: the typed part stays plain text and the rest sits in ONE invisible span.
+// (One span per letter broke Thai line wrapping in Safari on iPhone, so text ran out of its box.)
+const prep=el=>{el._ty=el._ty||[];const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];
+ while(w.nextNode()){const n=w.currentNode,p=n.parentElement;if(!n.nodeValue.trim()||n._typ||p.classList.contains('trest')||!p.getClientRects().length)continue;ns.push(n)}
+ ns.forEach(n=>{n._typ=1;const g=seg(n.nodeValue);el._ty.push({n,g,k:g.length,r:null})});return el._ty};
+const vis=en=>{const p=en.n.parentElement;return !!(p&&p.getClientRects().length)};
+const setK=(en,k)=>{if(en.k===k&&(k<en.g.length?en.r:!en.r))return;en.k=k;en.n.nodeValue=en.g.slice(0,k).join('');
+ if(k>=en.g.length){if(en.r){en.r.remove();en.r=null}return}
+ if(!en.r){en.r=document.createElement('span');en.r.className='trest';en.n.after(en.r)}en.r.textContent=en.g.slice(k).join('')};
+const finish=el=>{cancelAnimationFrame(el._tt);clearTimeout(el._dl);(el._ty||[]).forEach(en=>setK(en,en.g.length))};
+const hide=el=>{cancelAnimationFrame(el._tt);clearTimeout(el._dl);prep(el).forEach(en=>setK(en,vis(en)?0:en.g.length))};
+const len=el=>((el&&el._ty)||[]).filter(vis).reduce((a,en)=>a+en.g.length,0);
 // reveal by elapsed time, so long text keeps pace even when many blocks type at once
-const play=(el,ms)=>{hide(el);const ch=el._ch,vis=ch.filter(c=>c.getClientRects().length);ch.forEach(c=>{if(!c.getClientRects().length)c.classList.remove('h')});
- const d=ms||16;const t0=performance.now();let i=0;
- if(!vis.length)return;const step=now=>{const k=Math.min(vis.length,Math.max(1,Math.floor((Math.max(now,t0)-t0)/d)+1));if(i)vis[i-1].classList.remove('cur');while(i<k){vis[i].classList.remove('h');i++}
-  if(i<vis.length){vis[i-1].classList.add('cur');el._tt=requestAnimationFrame(step)}};el._tt=requestAnimationFrame(step)};
+const play=(el,ms)=>{hide(el);const L=el._ty.filter(vis),tot=L.reduce((a,en)=>a+en.g.length,0);if(!tot)return;const d=ms||16,t0=performance.now();
+ const step=now=>{const k=Math.min(tot,Math.max(1,Math.floor((Math.max(now,t0)-t0)/d)+1));let rem=k;
+  L.forEach(en=>{const kk=Math.min(en.g.length,rem);rem-=kk;setK(en,kk);if(en.r)en.r.classList.remove('cur')});
+  if(k<tot){const c=L.find(en=>en.r);if(c)c.r.classList.add('cur');el._tt=requestAnimationFrame(step)}};el._tt=requestAnimationFrame(step)};
 window.__type={prep,hide,play};
 // hero: name then tagline, on load
 const h1=document.querySelector('.name h1'),ds=document.querySelector('.hero .desc');
-const heroLen=()=>h1?h1._ch.filter(c=>c.getClientRects().length).length:0;
+const heroLen=()=>len(h1);
 const nw=document.querySelector('.hero .now');let HT=[];
 // type the name, then the tagline, then the location; starts when the header is actually on screen, and again when you scroll back to the top
 const heroRun=()=>{HT.forEach(clearTimeout);HT=[];document.documentElement.classList.add('navin');
  play(h1,105);const a=heroLen()*105+300;if(ds)HT.push(setTimeout(()=>play(ds,22),a));
- const dl=ds?(ds._ch||[]).filter(c=>c.getClientRects().length).length*22:0;if(nw)HT.push(setTimeout(()=>play(nw,30),a+dl+250))};
+ const dl=len(ds)*22;if(nw)HT.push(setTimeout(()=>play(nw,30),a+dl+250))};
 const heroHide=()=>{HT.forEach(clearTimeout);HT=[];[h1,ds,nw].forEach(e=>e&&hide(e))};
 if(h1){heroHide();if('IntersectionObserver' in window){let on=false;const ioh=new IntersectionObserver(es=>{const en=es[0];if(en.intersectionRatio>=.6&&!on&&document.visibilityState==='visible'){on=true;ioh.disconnect();setTimeout(heroRun,250)}},{threshold:[0,.6]});
  const start=()=>ioh.observe(h1);if(document.readyState==='complete')start();else addEventListener('load',start);
@@ -262,9 +268,8 @@ const initSections=()=>{
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initSections);else initSections();
 // language switch: retype the name and whatever is on screen, prepare the rest
 document.querySelectorAll('.sw button').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>{
- const done=e=>{cancelAnimationFrame(e._tt);clearTimeout(e._dl);(e._ch||[]).forEach(c=>c.classList.remove('h','cur'))};
- [h1,ds,nw].forEach(e=>e&&done(e));HT.forEach(clearTimeout);
- items.forEach(e=>{if(e._on)done(e);else hide(e)})},60)));
+ [h1,ds,nw].forEach(e=>e&&finish(e));HT.forEach(clearTimeout);
+ items.forEach(e=>{if(e._on)finish(e);else hide(e)})},60)));
 })();
 </script>
 <section class="band" id="about" style="background:#ffffff">
@@ -299,7 +304,7 @@ document.querySelectorAll('.sw button').forEach(b=>b.addEventListener('click',()
 (()=>{const w=document.getElementById('phw');if(!w)return;const g=w.querySelector('.phg i'),W=['こんにちは','สวัสดีครับ','Hello!'];let t=null,k=0;
 const stop=()=>{clearInterval(t);t=null;w.classList.remove('on')};
 const play=(loop)=>{clearInterval(t);k=0;g.textContent=W[0];w.classList.add('on');let n=0;
- const ty=()=>{if(window.__type){g._ch=null;window.__type.play(g,70)}};ty();t=setInterval(()=>{n++;if(!loop&&n>=W.length){stop();return}k=(k+1)%W.length;g.textContent=W[k];ty()},1300)};
+ const ty=()=>{if(window.__type){g._ty=null;window.__type.play(g,70)}};ty();t=setInterval(()=>{n++;if(!loop&&n>=W.length){stop();return}k=(k+1)%W.length;g.textContent=W[k];ty()},1300)};
 w.addEventListener('mouseenter',()=>play(true));w.addEventListener('mouseleave',stop);
 w.addEventListener('click',()=>{t?stop():play(false)});
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();setTimeout(()=>{if(!t)play(false)},700)}},{threshold:.6});io.observe(w)}
@@ -627,7 +632,7 @@ footer{padding:22px max(5vw,16px);font-size:13px;color:var(--mut);display:flex;f
 <style>
 .mb{display:none;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid #ffffff26;background:#ffffff10;color:#fff;cursor:pointer}
 .mb:focus-visible{outline:2px solid #8ab2f2}
-.mm{position:absolute;left:0;right:0;top:calc(100% + 8px);display:grid;padding:8px;border-radius:14px;background:#0a1a5cf5;border:1px solid #ffffff22;box-shadow:0 16px 40px #00000059}
+.mm{position:fixed;left:16px;right:16px;top:var(--mmt,84px);z-index:60;max-height:calc(100dvh - var(--mmt,84px) - 16px);overflow:auto;display:grid;padding:8px;border-radius:14px;background:#0a1a5c;border:1px solid #ffffff22;box-shadow:0 16px 40px #00000059}
 .mm[hidden]{display:none}
 .mm a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:10px;color:#fff;text-decoration:none;font-weight:700;font-size:16px}
 .mm a:hover,.mm a:focus-visible{background:#ffffff14;outline:none}
@@ -726,9 +731,12 @@ try{
 const mb=document.getElementById('mb'),mm=document.getElementById('mm');
 mm.innerHTML=document.querySelector('nav .lk').innerHTML+'<a href="#contact">'+document.querySelector('nav .cta').innerHTML+'</a>';
 const closeM=()=>{mm.hidden=true;mb.setAttribute('aria-expanded','false')};
-mb.addEventListener('click',e=>{e.stopPropagation();const o=mm.hidden;mm.hidden=!o;mb.setAttribute('aria-expanded',String(o))});
+document.body.appendChild(mm);
+const placeM=()=>{const r=document.querySelector('.hero nav').getBoundingClientRect();mm.style.setProperty('--mmt',Math.max(8,r.bottom+8)+'px')};
+addEventListener('resize',()=>{if(!mm.hidden)placeM()});addEventListener('scroll',()=>{if(!mm.hidden)placeM()},{passive:true});
+mb.addEventListener('click',e=>{e.stopPropagation();const o=mm.hidden;if(o)placeM();mm.hidden=!o;mb.setAttribute('aria-expanded',String(o))});
 mm.addEventListener('click',e=>{if(e.target.closest('a'))closeM()});
-document.addEventListener('click',e=>{if(!mm.hidden&&!e.target.closest('nav'))closeM()});
+document.addEventListener('click',e=>{if(!mm.hidden&&!e.target.closest('nav,#mm'))closeM()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
 const ema=document.getElementById('ema');
 ema.addEventListener('click',async e=>{
