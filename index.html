@@ -229,14 +229,18 @@ const vis=en=>{const p=en.n.parentElement;return !!(p&&p.getClientRects().length
 const setK=(en,k)=>{if(en.k===k&&(k<en.g.length?en.r:!en.r))return;en.k=k;en.n.nodeValue=en.g.slice(0,k).join('');
  if(k>=en.g.length){if(en.r){en.r.remove();en.r=null}return}
  if(!en.r){en.r=document.createElement('span');en.r.className='trest';en.n.after(en.r)}en.r.textContent=en.g.slice(k).join('')};
-const finish=el=>{cancelAnimationFrame(el._tt);clearTimeout(el._dl);(el._ty||[]).forEach(en=>setK(en,en.g.length))};
-const hide=el=>{cancelAnimationFrame(el._tt);clearTimeout(el._dl);prep(el).forEach(en=>setK(en,vis(en)?0:en.g.length))};
+// keep each box at its finished size while typing, so cards and lines don't grow as letters appear
+const lock=el=>{const v=(el._ty||[]).filter(vis);if(v.length&&v.every(en=>en.k>=en.g.length)){const r=el.getBoundingClientRect(),d=getComputedStyle(el).display;el._sz=[r.width,r.height,!/^(block|list-item)$/.test(d)]}
+ if(el._sz){el.style.minHeight=el._sz[1]+'px';if(el._sz[2])el.style.minWidth=el._sz[0]+'px'}};
+const unlock=el=>{el.style.minHeight='';el.style.minWidth=''};
+const finish=el=>{cancelAnimationFrame(el._tt);clearTimeout(el._dl);(el._ty||[]).forEach(en=>setK(en,en.g.length));unlock(el)};
+const hide=el=>{cancelAnimationFrame(el._tt);clearTimeout(el._dl);prep(el);lock(el);el._ty.forEach(en=>setK(en,vis(en)?0:en.g.length))};
 const len=el=>((el&&el._ty)||[]).filter(vis).reduce((a,en)=>a+en.g.length,0);
 // reveal by elapsed time, so long text keeps pace even when many blocks type at once
-const play=(el,ms)=>{hide(el);const L=el._ty.filter(vis),tot=L.reduce((a,en)=>a+en.g.length,0);if(!tot)return;const d=ms||16,t0=performance.now();
+const play=(el,ms)=>{hide(el);const L=el._ty.filter(vis),tot=L.reduce((a,en)=>a+en.g.length,0);if(!tot){unlock(el);return}const d=ms||16,t0=performance.now();
  const step=now=>{const k=Math.min(tot,Math.max(1,Math.floor((Math.max(now,t0)-t0)/d)+1));let rem=k;
   L.forEach(en=>{const kk=Math.min(en.g.length,rem);rem-=kk;setK(en,kk);if(en.r)en.r.classList.remove('cur')});
-  if(k<tot){const c=L.find(en=>en.r);if(c)c.r.classList.add('cur');el._tt=requestAnimationFrame(step)}};el._tt=requestAnimationFrame(step)};
+  if(k<tot){const c=L.find(en=>en.r);if(c)c.r.classList.add('cur');el._tt=requestAnimationFrame(step)}else unlock(el)};el._tt=requestAnimationFrame(step)};
 window.__type={prep,hide,play};
 const boot=()=>{
 // hero: name then tagline, on load
