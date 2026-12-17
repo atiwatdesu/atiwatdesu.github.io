@@ -220,7 +220,7 @@ html[data-l=ja] .ab p,html[data-l=ja] .ab .lead{line-height:1.8}
 
 <style>
 .tot{display:flex;align-items:center;gap:18px;margin:-8px 0 28px}
-.tot>b{font-size:clamp(40px,4.5vw,56px);font-weight:900;font-stretch:115%;line-height:1;color:var(--red)}
+.tot>b{font-size:clamp(40px,4.5vw,56px);font-weight:900;font-variant-numeric:tabular-nums;font-stretch:115%;line-height:1;color:var(--red)}
 .tot strong{display:block;font-size:18px;font-weight:800}
 .tot span{font-size:14px;color:var(--mut)}
 .tbl{border-top:1px solid var(--line)}
@@ -258,7 +258,7 @@ html[data-l=ja] .ab p,html[data-l=ja] .ab .lead{line-height:1.8}
 <section class="band" id="experience" style="background:#ffffff">
  <div class="in">
   <h2><span lang="en">Working experience</span><span lang="ja">職歴</span><span lang="th">ประสบการณ์ทำงาน</span></h2>
-  <div class="tot"><b>4+</b><div><strong><span lang="en">Years of Professional Experience</span><span lang="ja">通訳実務経験4年以上</span><span lang="th">ปีประสบการณ์ทำงานด้านล่าม</span></strong><span><span lang="en">Combined across two manufacturing companies since July 2022</span><span lang="ja">2022年7月から製造業2社での通算</span><span lang="th">รวมจาก 2 บริษัทในอุตสาหกรรมการผลิต ตั้งแต่กรกฎาคม 2565</span></span></div></div>
+  <div class="tot"><b>4.4</b><div><strong><span lang="en">Years of Professional Experience</span><span lang="ja">年の通訳実務経験</span><span lang="th">ปีประสบการณ์ทำงานด้านล่าม</span></strong><span><span lang="en">Combined across two manufacturing companies since July 2022</span><span lang="ja">2022年7月から製造業2社での通算</span><span lang="th">รวมจาก 2 บริษัทในอุตสาหกรรมการผลิต ตั้งแต่กรกฎาคม 2565</span></span></div></div>
   <div class="tbl">
    <details>
     <summary><span class="y">2023 – <span class="cur"><span lang="en">Now</span><span lang="ja">現在</span><span lang="th">ปัจจุบัน</span></span></span><span class="r"><span lang="en">Japanese Interpreter</span><span lang="ja">日本語通訳</span><span lang="th">ล่ามภาษาญี่ปุ่น</span></span><span class="c"><b>MOTHERSON YUTAKA SYSTEMS AND TECHNOLOGIES (THAILAND) CO.,LTD.</b><span lang="en">Automotive parts · approx. 400 employees</span><span lang="ja">自動車部品製造業 ・ 従業員数 約400名</span><span lang="th">อุตสาหกรรมชิ้นส่วนยานยนต์ · พนักงานประมาณ 400 คน</span></span><span class="pl" aria-hidden="true">+</span></summary>
@@ -589,6 +589,8 @@ ema.addEventListener('click',async e=>{
 const tt=document.getElementById('tt');
 addEventListener('scroll',()=>tt.classList.toggle('on',scrollY>900),{passive:true});
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* experience years: one decimal, counted from July 2022, rounded down */
+{const b=document.querySelector('.tot>b');if(b){const y=Math.floor((Date.now()-Date.UTC(2022,6,1))/315576e5*10)/10;b.dataset.y=y;b.textContent=y.toFixed(1)}}
 /* scroll reveal + count-up */
 if(!calm&&'IntersectionObserver' in window){
  const groups=[['section h2',0],['.ab .lead,.ab p',90],['.svc>div',90],['.lgc>div',90],['.tot',0],['.tbl>details,.tbl>.sr',70],['.edu h3',0],['.wi',90],['.gal>li',90],['.sk>div',120],['.chips>span',35],['.cl>a',90]];
@@ -599,7 +601,7 @@ if(!calm&&'IntersectionObserver' in window){
  setTimeout(()=>els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add('shown')}),50);
  const gl=[...document.querySelectorAll('.gal>li')];if(gl.length){const io3=new IntersectionObserver(es=>es.forEach(en=>{if(en.intersectionRatio>=.08)en.target.classList.add('shown');else if(!en.isIntersecting)en.target.classList.remove('shown')}),{threshold:[0,.08]});gl.forEach(el=>{io.unobserve(el);io3.observe(el)})}
  const tb=document.querySelector('.tot>b');
- if(tb){let t=null;const io2=new IntersectionObserver(es=>{clearInterval(t);if(es[0].isIntersecting){let n=0;tb.textContent='0';t=setInterval(()=>{n++;tb.textContent=n<4?String(n):'4+';if(n>=4)clearInterval(t)},160)}else{tb.textContent='0'}},{threshold:.6});io2.observe(tb)}
+ if(tb){const Y=+tb.dataset.y||0;let raf=0;const io2=new IntersectionObserver(es=>{cancelAnimationFrame(raf);if(es[0].isIntersecting){const t0=performance.now(),D=1300;const step=now=>{const p=Math.min(1,(now-t0)/D),e=1-Math.pow(1-p,3);tb.textContent=(Math.floor(Y*e*10)/10).toFixed(1);if(p<1)raf=requestAnimationFrame(step);else tb.textContent=Y.toFixed(1)};raf=requestAnimationFrame(step)}else{tb.textContent='0.0'}},{threshold:.6});io2.observe(tb)}
 }
 
 const bar=document.getElementById('bar'),fill=document.getElementById('fill'),why=document.getElementById('why2'),items=[...why.querySelectorAll('.wi')];
