@@ -2,6 +2,7 @@
 <html lang="en" data-l="en">
 <head>
 <meta charset="utf-8">
+<meta name="build" content="20261217203259">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atiwat Phophat</title>
 <meta name="description" content="Atiwat Phophat — Japanese–Thai interpreter (JLPT N2) with 4+ years in manufacturing. 日タイ通訳者・製造業での実務経験4年以上。ล่ามภาษาญี่ปุ่น–ไทย ประสบการณ์ในอุตสาหกรรมการผลิตมากกว่า 4 ปี">
@@ -60,6 +61,12 @@ html.tyon:not(.tyready) .name h1,html.tyon:not(.tyready) .hero .meta,html.tyon:n
 html.tyon .hero nav{opacity:0;translate:0 -14px}
 html.tyon.navin .hero nav{opacity:1;translate:0 0;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.2,1)}
 </style>
+<script>
+/* If the browser showed an old saved copy of this page, check for a newer one and reload once. */
+(()=>{try{if(!/github\.io$/.test(location.hostname)||!window.fetch)return;const cur=(document.querySelector('meta[name=build]')||{}).content;if(!cur)return;
+ addEventListener('load',()=>setTimeout(()=>{fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/<meta name="build" content="(\d+)"/);
+  if(m&&m[1]>cur){const k='rl'+m[1];if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');location.reload()}}).catch(()=>{})},800))}catch(e){}})();
+</script>
 </head>
 <body>
 <div id="bar" aria-hidden="true"></div>
