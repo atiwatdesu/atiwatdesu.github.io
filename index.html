@@ -277,8 +277,13 @@ document.querySelectorAll('.sw button').forEach(b=>b.addEventListener('click',()
  [h1,ds,nw].forEach(e=>e&&finish(e));HT.forEach(clearTimeout);
  items.forEach(e=>{if(e._on)finish(e);else hide(e)})},60)));
 document.documentElement.classList.add('tyready')};
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
-setTimeout(()=>document.documentElement.classList.add('tyready'),2000);
+// wait for the page AND its web fonts: measuring boxes before the Thai/Japanese fonts arrive gave wrong sizes,
+// so text jumped once the fonts swapped in (most visible in Safari on a first visit)
+let booted=false;const go=()=>{if(booted)return;booted=true;boot()};
+const fontsReady=()=>Promise.race([document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1800))]);
+const afterDom=()=>fontsReady().then(()=>requestAnimationFrame(go));
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',afterDom);else afterDom();
+setTimeout(()=>document.documentElement.classList.add('tyready'),3000);
 })();
 </script>
 <section class="band" id="about" style="background:#ffffff">
