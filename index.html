@@ -2,7 +2,7 @@
 <html lang="en" data-l="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261217211605">
+<meta name="build" content="20261217211706">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atiwat Phophat</title>
 <meta name="description" content="Atiwat Phophat — Japanese–Thai interpreter (JLPT N2) with 4+ years in manufacturing. 日タイ通訳者・製造業での実務経験4年以上。ล่ามภาษาญี่ปุ่น–ไทย ประสบการณ์ในอุตสาหกรรมการผลิตมากกว่า 4 ปี">
@@ -44,8 +44,6 @@ a{color:inherit}
 
 /* typewriter text: the not-yet-typed rest is invisible but keeps its space */
 .trest{color:transparent!important;-webkit-text-fill-color:transparent}
-.tw{animation:twin .2s ease-out both}
-@keyframes twin{from{opacity:0}}
 .trest.cur::before{content:"";display:inline-block;width:2px;height:.95em;margin-right:-2px;vertical-align:-.12em;background:#2f6fe8;animation:tcur .55s steps(1) infinite}
 @keyframes tcur{50%{opacity:0}}
 html.tyon .ln>span{animation:none!important}
@@ -233,7 +231,7 @@ const segW=(t,loc)=>{try{const out=[];for(const x of new Intl.Segmenter(loc,{gra
 const prep=el=>{el._ty=el._ty||[];const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];
  while(w.nextNode()){const n=w.currentNode,p=n.parentElement;if(!n.nodeValue.trim()||n._typ||p.closest('.trest,.tw')||!p.getClientRects().length)continue;ns.push(n)}
  ns.forEach(n=>{n._typ=1;const lp=n.parentElement.closest('[lang]'),loc=lp?lp.getAttribute('lang'):(document.documentElement.dataset.l||'en');
-  const g=seg(n.nodeValue),b=[];if(el._char){for(let i=1;i<=g.length;i++)b.push(i)}else{let c=0;segW(n.nodeValue,loc).forEach(wd=>{c+=seg(wd).length;b.push(c)});if(b[b.length-1]!==g.length)b.push(g.length)}
+  const g=seg(n.nodeValue),b=[];if(el._char!==false){for(let i=1;i<=g.length;i++)b.push(i)}else{let c=0;segW(n.nodeValue,loc).forEach(wd=>{c+=seg(wd).length;b.push(c)});if(b[b.length-1]!==g.length)b.push(g.length)}
   el._ty.push({n,g,b,k:g.length,r:null,w:null,t:0})});return el._ty};
 const vis=en=>{const p=en.n.parentElement;return !!(p&&p.getClientRects().length)};
 const txt=(en,a,z)=>en.g.slice(a,z).join('');
