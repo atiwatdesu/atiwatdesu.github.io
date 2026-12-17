@@ -344,8 +344,8 @@ html[data-l=en] .gal figcaption>[lang=en],html[data-l=ja] .gal figcaption>[lang=
 #lb img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;margin:0 auto;border-radius:10px;box-shadow:0 20px 60px #00000059;user-select:none;-webkit-user-drag:none}
 #lb.cl::backdrop{animation:lbo .3s ease forwards}
 @keyframes lbo{to{opacity:0}}
-#lb .x,#lb .lv,#lb .lbc,#lb p{transition:opacity .2s,background .2s,color .2s}
-#lb.cl .x,#lb.cl .lv,#lb.cl .lbc,#lb.cl p{opacity:0}
+#lb .x,#lb .lv,#lb p{transition:opacity .2s,background .2s,color .2s}
+#lb.cl .x,#lb.cl .lv,#lb.cl p{opacity:0}
 #lb{cursor:zoom-out;touch-action:pan-y}#lb .lv,#lb .x{cursor:pointer}
 #lb p{margin:14px 0 0;font-size:14.5px;line-height:1.5;text-align:center;color:#e6edff}
 #lb p b{display:block;font-size:16px;color:#fff}
@@ -354,7 +354,6 @@ html[data-l=en] .gal figcaption>[lang=en],html[data-l=ja] .gal figcaption>[lang=
 #lb .x{top:16px;right:16px;width:42px;height:42px;font-size:24px}
 #lb .lv{top:50%;translate:0 -50%;width:48px;height:48px;font-size:26px}
 #lb .pv{left:16px}#lb .nx{right:16px}
-#lb .lbc{position:fixed;top:26px;left:50%;translate:-50% 0;font-size:13px;letter-spacing:.08em;color:#cdd9f8}
 @media(max-width:600px){#lb .lbw{padding:0 14px}#lb .lv{top:auto;bottom:18px;translate:none;width:44px;height:44px}#lb .pv{left:calc(50% - 56px)}#lb .nx{right:calc(50% - 56px)}}
 .gal>li.rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1),translate .7s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s;transition-delay:var(--dd,0ms),var(--dd,0ms),0s,0s}
 </style>
@@ -370,14 +369,14 @@ html[data-l=en] .gal figcaption>[lang=en],html[data-l=ja] .gal figcaption>[lang=
   <p class="gnote"><span lang="en">Other people's faces are blurred for privacy.</span><span lang="ja">プライバシー保護のため、他の方の顔はぼかしています。</span><span lang="th">เบลอใบหน้าบุคคลอื่นเพื่อความเป็นส่วนตัว</span></p>
  </div>
 </section>
-<dialog id="lb" aria-label="Photo viewer"><span class="lbc"></span><div class="lbw"><img alt=""><p></p></div><button class="x" type="button" aria-label="Close">×</button><button class="lv pv" type="button" aria-label="Previous photo">‹</button><button class="lv nx" type="button" aria-label="Next photo">›</button></dialog>
+<dialog id="lb" aria-label="Photo viewer"><div class="lbw"><img alt=""><p></p></div><button class="x" type="button" aria-label="Close">×</button><button class="lv pv" type="button" aria-label="Previous photo">‹</button><button class="lv nx" type="button" aria-label="Next photo">›</button></dialog>
 <script>
 (()=>{const d=document.getElementById('lb');if(!d||!d.showModal)return;
-const im=d.querySelector('img'),cap=d.querySelector('p'),ct=d.querySelector('.lbc'),btns=[...document.querySelectorAll('.gal button')];
+const im=d.querySelector('img'),cap=d.querySelector('p'),btns=[...document.querySelectorAll('.gal button')];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let cur=0,busy=false;
 const txt=(f,sel)=>{const l=document.documentElement.dataset.l||'en',e=f.querySelector(sel+'[lang='+l+']');return e?e.textContent:''};
 const set=i=>{cur=(i+btns.length)%btns.length;const b=btns[cur],t=b.querySelector('img'),f=b.closest('figure');im.src=t.src;im.alt=t.alt;
- cap.innerHTML='';const h=document.createElement('b');h.textContent=txt(f,'figcaption small > ');cap.append(h,txt(f,'figcaption > '));ct.textContent=(cur+1)+' / '+btns.length};
+ cap.innerHTML='';const h=document.createElement('b');h.textContent=txt(f,'figcaption small > ');cap.append(h,txt(f,'figcaption > '))};
 const flip=rev=>{const th=btns[cur].querySelector('img');if(calm||!im.animate)return Promise.resolve();
  const a=th.getBoundingClientRect(),z=im.getBoundingClientRect();if(!z.width||!a.width)return Promise.resolve();
  const rt=a.width/a.height,ri=z.width/z.height;let s,t=0,r=0,bt=0,l=0;
