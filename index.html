@@ -342,7 +342,8 @@ html[data-l=en] .gal figcaption>[lang=en],html[data-l=ja] .gal figcaption>[lang=
 @keyframes lbf{from{opacity:0}}
 #lb .lbw{max-width:min(90vw,920px);padding:0 64px}
 #lb .lbi{width:fit-content;max-width:100%;margin:0 auto;border-radius:10px;overflow:hidden;box-shadow:0 20px 60px #00000059}
-#lb img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;margin:0 auto;touch-action:none;user-select:none;-webkit-user-drag:none;cursor:zoom-out}
+#lb img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;margin:0 auto;user-select:none;-webkit-user-drag:none}
+#lb{cursor:zoom-out;touch-action:pan-y}#lb .lv,#lb .x{cursor:pointer}
 #lb p{margin:14px 0 0;font-size:14.5px;line-height:1.5;text-align:center;color:#e6edff}
 #lb p b{display:block;font-size:16px;color:#fff}
 #lb .x,#lb .lv{position:fixed;border:0;border-radius:50%;background:#ffffffeb;color:#0a1a5c;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
@@ -386,14 +387,13 @@ const go=async dir=>{if(busy)return;const z=zm();zr();if(z)await new Promise(r=>
  await im.animate([{transform:'translateX('+(dir*48)+'px)',opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'}).finished.catch(()=>{});busy=false};
 btns.forEach((b,i)=>b.addEventListener('click',()=>open(i)));
 d.querySelector('.x').addEventListener('click',close);d.querySelector('.pv').addEventListener('click',()=>go(-1));d.querySelector('.nx').addEventListener('click',()=>go(1));
-d.addEventListener('click',e=>{if(e.target===d)close()});d.addEventListener('cancel',e=>{e.preventDefault();close()});
+d.addEventListener('click',e=>{if(sw){sw=false;return}if(e.target.closest('.lv'))return;close()});d.addEventListener('cancel',e=>{e.preventDefault();close()});
 d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);else if(e.key==='ArrowRight')go(1)});
 const zm=()=>im.classList.contains('zm'),zr=()=>{im.classList.remove('zm');im.style.transformOrigin=''};
 const org=e=>{const r=im.parentElement.getBoundingClientRect();const x=Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100)),y=Math.min(100,Math.max(0,(e.clientY-r.top)/r.height*100));im.style.transformOrigin=x+'% '+y+'%'};
-let dn=null,mv=false;im.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY};mv=false;try{im.setPointerCapture(e.pointerId)}catch(_){}});
-im.addEventListener('pointermove',e=>{if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)>8)mv=true});
-im.addEventListener('pointerup',e=>{if(!dn)return;const dx=e.clientX-dn.x;dn=null;if(mv&&Math.abs(dx)>45){go(dx<0?1:-1);return}if(!mv)close()});
-im.addEventListener('pointercancel',()=>{dn=null});
+let dn=null,sw=false;d.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY};sw=false});
+d.addEventListener('pointerup',e=>{if(!dn)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y;dn=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){sw=true;go(dx<0?1:-1)}});
+d.addEventListener('pointercancel',()=>{dn=null});
 })();
 </script>
 <section class="band whyb" id="why">
