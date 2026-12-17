@@ -2,7 +2,7 @@
 <html lang="en" data-l="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261217203259">
+<meta name="build" content="20261217204443">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atiwat Phophat</title>
 <meta name="description" content="Atiwat Phophat — Japanese–Thai interpreter (JLPT N2) with 4+ years in manufacturing. 日タイ通訳者・製造業での実務経験4年以上。ล่ามภาษาญี่ปุ่น–ไทย ประสบการณ์ในอุตสาหกรรมการผลิตมากกว่า 4 ปี">
@@ -58,8 +58,6 @@ html.tyon:not(.tyready) .name h1,html.tyon:not(.tyready) .hero .meta,html.tyon:n
 /* contact bars: slide in from the left, one after another */
 .cl>a.rv{translate:-70px 0;transition:opacity .8s cubic-bezier(.2,.7,.2,1),translate .95s cubic-bezier(.2,.8,.2,1),border-color .2s;transition-delay:calc(var(--dd,0ms)*2.6),calc(var(--dd,0ms)*2.6),0s}
 .cl>a.rv.shown{translate:0 0}
-html.tyon .hero nav{opacity:0;translate:0 -14px}
-html.tyon.navin .hero nav{opacity:1;translate:0 0;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.2,1)}
 </style>
 <script>
 /* If the browser showed an old saved copy of this page, check for a newer one and reload once. */
@@ -255,13 +253,11 @@ const h1=document.querySelector('.name h1'),ds=document.querySelector('.hero .de
 const heroLen=()=>len(h1);
 const nw=document.querySelector('.hero .now');let HT=[];
 // type the name, then the tagline, then the location; starts when the header is actually on screen, and again when you scroll back to the top
-const heroRun=()=>{HT.forEach(clearTimeout);HT=[];document.documentElement.classList.add('navin');
+const heroRun=()=>{HT.forEach(clearTimeout);HT=[];
  play(h1,105);const a=heroLen()*105+300;if(ds)HT.push(setTimeout(()=>play(ds,22),a));
  const dl=len(ds)*22;if(nw)HT.push(setTimeout(()=>play(nw,30),a+dl+250))};
 const heroHide=()=>{HT.forEach(clearTimeout);HT=[];[h1,ds,nw].forEach(e=>e&&hide(e))};
-if(h1){heroHide();if('IntersectionObserver' in window){let on=false;const ioh=new IntersectionObserver(es=>{const en=es[0];if(en.intersectionRatio>=.6&&!on&&document.visibilityState==='visible'){on=true;ioh.disconnect();setTimeout(heroRun,250)}},{threshold:[0,.6]});
- const start=()=>ioh.observe(h1);if(document.readyState==='complete')start();else addEventListener('load',start);
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!on){ioh.unobserve(h1);ioh.observe(h1)}})}else heroRun()}
+let heroWait=0;if(h1){heroHide();if(h1.getBoundingClientRect().bottom>0){heroRun();heroWait=heroLen()*105+250}else[h1,ds,nw].forEach(e=>e&&finish(e))}
 // sections: headings, intro sentence and all smaller text
 let items=[];
 const initSections=()=>{
@@ -274,7 +270,7 @@ const initSections=()=>{
  items=items.filter(e=>!items.some(o=>o!==e&&o.contains(e)));
  if(!('IntersectionObserver' in window))return;
  const io=new IntersectionObserver(es=>{let n=0;es.sort((a,b)=>a.target.compareDocumentPosition(b.target)&2?1:-1).forEach(en=>{const e=en.target;if(en.intersectionRatio>=.5&&!e._on){e._on=1;io.unobserve(e);hide(e);const w=n++*110;e._dl=setTimeout(()=>play(e,e._ms),w)}})},{threshold:[0,.5]});
- items.forEach(e=>{hide(e);io.observe(e)});
+ items.forEach(e=>hide(e));setTimeout(()=>items.forEach(e=>{if(!e._on)io.observe(e)}),heroWait);
  // text inside rows that open with + : type it when the row opens
  document.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;if(d._typed)return;d._typed=1;items.filter(e=>d.contains(e)&&!e.closest('summary')).forEach((e,i)=>{e._on=1;io.unobserve(e);hide(e);e._dl=setTimeout(()=>play(e,e._ms),i*110)})}));
  window.__tyItems=items};
