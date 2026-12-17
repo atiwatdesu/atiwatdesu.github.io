@@ -2,7 +2,7 @@
 <html lang="en" data-l="en">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261217210543">
+<meta name="build" content="20261217211605">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atiwat Phophat</title>
 <meta name="description" content="Atiwat Phophat — Japanese–Thai interpreter (JLPT N2) with 4+ years in manufacturing. 日タイ通訳者・製造業での実務経験4年以上。ล่ามภาษาญี่ปุ่น–ไทย ประสบการณ์ในอุตสาหกรรมการผลิตมากกว่า 4 ปี">
@@ -233,7 +233,7 @@ const segW=(t,loc)=>{try{const out=[];for(const x of new Intl.Segmenter(loc,{gra
 const prep=el=>{el._ty=el._ty||[];const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];
  while(w.nextNode()){const n=w.currentNode,p=n.parentElement;if(!n.nodeValue.trim()||n._typ||p.closest('.trest,.tw')||!p.getClientRects().length)continue;ns.push(n)}
  ns.forEach(n=>{n._typ=1;const lp=n.parentElement.closest('[lang]'),loc=lp?lp.getAttribute('lang'):(document.documentElement.dataset.l||'en');
-  const g=seg(n.nodeValue),b=[];let c=0;segW(n.nodeValue,loc).forEach(wd=>{c+=seg(wd).length;b.push(c)});if(b[b.length-1]!==g.length)b.push(g.length);
+  const g=seg(n.nodeValue),b=[];if(el._char){for(let i=1;i<=g.length;i++)b.push(i)}else{let c=0;segW(n.nodeValue,loc).forEach(wd=>{c+=seg(wd).length;b.push(c)});if(b[b.length-1]!==g.length)b.push(g.length)}
   el._ty.push({n,g,b,k:g.length,r:null,w:null,t:0})});return el._ty};
 const vis=en=>{const p=en.n.parentElement;return !!(p&&p.getClientRects().length)};
 const txt=(en,a,z)=>en.g.slice(a,z).join('');
@@ -268,7 +268,8 @@ const heroRun=()=>{HT.forEach(clearTimeout);HT=[];
  play(h1,105);const a=heroLen()*105+300;if(ds)HT.push(setTimeout(()=>play(ds,22),a));
  const dl=len(ds)*22;if(nw)HT.push(setTimeout(()=>play(nw,30),a+dl+250))};
 const heroHide=()=>{HT.forEach(clearTimeout);HT=[];[h1,ds,nw].forEach(e=>e&&hide(e))};
-let heroWait=0;if(h1){heroHide();if(h1.getBoundingClientRect().bottom>0){heroRun();heroWait=heroLen()*105+250}else[h1,ds,nw].forEach(e=>e&&finish(e))}
+let heroWait=0;[h1,ds,nw].forEach(e=>{if(e)e._char=true});// the name and the lines under it type letter by letter
+if(h1){heroHide();if(h1.getBoundingClientRect().bottom>0){heroRun();heroWait=heroLen()*105+250}else[h1,ds,nw].forEach(e=>e&&finish(e))}
 // sections: headings, intro sentence and all smaller text
 let items=[];
 const initSections=()=>{
