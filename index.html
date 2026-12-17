@@ -341,8 +341,11 @@ html[data-l=en] .gal figcaption>[lang=en],html[data-l=ja] .gal figcaption>[lang=
 #lb::backdrop{background:#071240f2;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:lbf .35s ease}
 @keyframes lbf{from{opacity:0}}
 #lb .lbw{max-width:min(90vw,920px);padding:0 64px}
-#lb .lbi{width:fit-content;max-width:100%;margin:0 auto;border-radius:10px;overflow:hidden;box-shadow:0 20px 60px #00000059}
-#lb img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;margin:0 auto;user-select:none;-webkit-user-drag:none}
+#lb img{display:block;max-width:100%;max-height:78vh;width:auto;height:auto;margin:0 auto;border-radius:10px;box-shadow:0 20px 60px #00000059;user-select:none;-webkit-user-drag:none}
+#lb.cl::backdrop{animation:lbo .38s ease forwards}
+@keyframes lbo{to{opacity:0}}
+#lb .x,#lb .lv,#lb .lbc,#lb p{transition:opacity .2s,background .2s,color .2s}
+#lb.cl .x,#lb.cl .lv,#lb.cl .lbc,#lb.cl p{opacity:0}
 #lb{cursor:zoom-out;touch-action:pan-y}#lb .lv,#lb .x{cursor:pointer}
 #lb p{margin:14px 0 0;font-size:14.5px;line-height:1.5;text-align:center;color:#e6edff}
 #lb p b{display:block;font-size:16px;color:#fff}
@@ -367,7 +370,7 @@ html[data-l=en] .gal figcaption>[lang=en],html[data-l=ja] .gal figcaption>[lang=
   <p class="gnote"><span lang="en">Other people's faces are blurred for privacy.</span><span lang="ja">プライバシー保護のため、他の方の顔はぼかしています。</span><span lang="th">เบลอใบหน้าบุคคลอื่นเพื่อความเป็นส่วนตัว</span></p>
  </div>
 </section>
-<dialog id="lb" aria-label="Photo viewer"><span class="lbc"></span><div class="lbw"><div class="lbi"><img alt=""></div><p></p></div><button class="x" type="button" aria-label="Close">×</button><button class="lv pv" type="button" aria-label="Previous photo">‹</button><button class="lv nx" type="button" aria-label="Next photo">›</button></dialog>
+<dialog id="lb" aria-label="Photo viewer"><span class="lbc"></span><div class="lbw"><img alt=""><p></p></div><button class="x" type="button" aria-label="Close">×</button><button class="lv pv" type="button" aria-label="Previous photo">‹</button><button class="lv nx" type="button" aria-label="Next photo">›</button></dialog>
 <script>
 (()=>{const d=document.getElementById('lb');if(!d||!d.showModal)return;
 const im=d.querySelector('img'),cap=d.querySelector('p'),ct=d.querySelector('.lbc'),btns=[...document.querySelectorAll('.gal button')];
@@ -377,11 +380,14 @@ const set=i=>{cur=(i+btns.length)%btns.length;const b=btns[cur],t=b.querySelecto
  cap.innerHTML='';const h=document.createElement('b');h.textContent=txt(f,'figcaption small > ');cap.append(h,txt(f,'figcaption > '));ct.textContent=(cur+1)+' / '+btns.length};
 const flip=rev=>{const th=btns[cur].querySelector('img');if(calm||!im.animate)return Promise.resolve();
  const a=th.getBoundingClientRect(),z=im.getBoundingClientRect();if(!z.width||!a.width)return Promise.resolve();
- const k=[{transform:'translate('+((a.left+a.width/2)-(z.left+z.width/2))+'px,'+((a.top+a.height/2)-(z.top+z.height/2))+'px) scale('+(a.width/z.width)+')',opacity:.5},{transform:'none',opacity:1}];
- return im.animate(rev?k.reverse():k,{duration:420,easing:'cubic-bezier(.2,.7,.2,1)',fill:rev?'forwards':'none'}).finished.catch(()=>{})};
+ const rt=a.width/a.height,ri=z.width/z.height;let s,t=0,r=0,bt=0,l=0;
+ if(ri<rt){s=a.width/z.width;const f=ri/rt;t=(1-f)*.12;bt=1-f-t}else{s=a.height/z.height;const f=rt/ri;l=(1-f)/2;r=l}
+ const rad=10/s;const k=[{transformOrigin:'0 0',transform:'translate('+(a.left-z.left-l*z.width*s)+'px,'+(a.top-z.top-t*z.height*s)+'px) scale('+s+')',clipPath:'inset('+t*100+'% '+r*100+'% '+bt*100+'% '+l*100+'% round '+rad+'px)',boxShadow:'0 0 0 #0000'},
+  {transformOrigin:'0 0',transform:'none',clipPath:'inset(0% 0% 0% 0% round 10px)',boxShadow:'0 20px 60px #00000059'}];
+ return im.animate(rev?k.reverse():k,{duration:rev?380:460,easing:'cubic-bezier(.2,.7,.2,1)',fill:rev?'forwards':'none'}).finished.catch(()=>{})};
 const open=async i=>{set(i);d.showModal();try{await im.decode()}catch(e){}await flip(false)};
-const close=async()=>{if(busy)return;busy=true;const z=zm();zr();if(z)await new Promise(r=>setTimeout(r,360));cap.style.opacity=0;await flip(true);d.close();im.getAnimations().forEach(x=>x.cancel());cap.style.opacity='';busy=false};
-const go=async dir=>{if(busy)return;const z=zm();zr();if(z)await new Promise(r=>setTimeout(r,360));if(calm||!im.animate){set(cur+dir);return}busy=true;
+const close=async()=>{if(busy)return;busy=true;d.classList.add('cl');await flip(true);d.close();d.classList.remove('cl');im.getAnimations().forEach(x=>x.cancel());busy=false};
+const go=async dir=>{if(busy)return;if(calm||!im.animate){set(cur+dir);return}busy=true;
  await im.animate([{transform:'none',opacity:1},{transform:'translateX('+(-dir*48)+'px)',opacity:0}],{duration:170,easing:'ease-in',fill:'forwards'}).finished.catch(()=>{});
  set(cur+dir);try{await im.decode()}catch(e){}im.getAnimations().forEach(x=>x.cancel());
  await im.animate([{transform:'translateX('+(dir*48)+'px)',opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'}).finished.catch(()=>{});busy=false};
@@ -389,8 +395,6 @@ btns.forEach((b,i)=>b.addEventListener('click',()=>open(i)));
 d.querySelector('.x').addEventListener('click',close);d.querySelector('.pv').addEventListener('click',()=>go(-1));d.querySelector('.nx').addEventListener('click',()=>go(1));
 d.addEventListener('click',e=>{if(sw){sw=false;return}if(e.target.closest('.lv'))return;close()});d.addEventListener('cancel',e=>{e.preventDefault();close()});
 d.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);else if(e.key==='ArrowRight')go(1)});
-const zm=()=>im.classList.contains('zm'),zr=()=>{im.classList.remove('zm');im.style.transformOrigin=''};
-const org=e=>{const r=im.parentElement.getBoundingClientRect();const x=Math.min(100,Math.max(0,(e.clientX-r.left)/r.width*100)),y=Math.min(100,Math.max(0,(e.clientY-r.top)/r.height*100));im.style.transformOrigin=x+'% '+y+'%'};
 let dn=null,sw=false;d.addEventListener('pointerdown',e=>{dn={x:e.clientX,y:e.clientY};sw=false});
 d.addEventListener('pointerup',e=>{if(!dn)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y;dn=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){sw=true;go(dx<0?1:-1)}});
 d.addEventListener('pointercancel',()=>{dn=null});
