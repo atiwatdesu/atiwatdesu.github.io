@@ -127,6 +127,7 @@ dialog input,dialog select{background:#fff;border-color:#dbbfb2}
 <dialog id="dMenu"><h2>โต๊ะนี้</h2>
   <div id="menuBody"></div>
   <h3>ภาพและเสียง</h3><div class="row"><button class="sm" id="b3d"></button><button class="sm" id="bSnd"></button></div>
+  <p id="link"></p>
   <h3>กติกา</h3>
   <ul>
     <li>ได้ 2 ใบ รวมแต้มเอาหลักหน่วย A = 1 ส่วน 10 J Q K = 0 ขอเพิ่มได้อีก 1 ใบ</li>
@@ -681,7 +682,7 @@ function startHost(name,solo,saved){
   toBet();
 }
 /* ทางสำรองผ่านเซิร์ฟเวอร์ส่งต่อข้อความ (MQTT สาธารณะ) ใช้เมื่อเครื่องต่อกันตรงๆ ไม่ได้ ; เข้ารหัสด้วยกุญแจจากรหัสโต๊ะ */
-const RELAYS=()=>window.RELAY_URLS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const RELAYS=()=>window.RELAY_URLS||['wss://mqtt.eclipseprojects.io:443/mqtt','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const keyOf=async code=>crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(PRE+'relay-'+code)),'AES-GCM',false,['encrypt','decrypt']);
 function relay(url,code,sub,{up,down,msg}){
   let c,k,dead=false,outQ=Promise.resolve(),inQ=Promise.resolve(); const base=PRE+code;
@@ -697,7 +698,7 @@ let relays=[];
 function openRelays(){
   closeRelays(); if(typeof Paho==='undefined'||!crypto.subtle)return; const me=S,code=S.code;
   RELAYS().forEach((url,i)=>{const start=()=>{ if(S!==me)return; const by=new Map();
-    const rl=relays[i]=relay(url,code,'/h/+',{up(){hostUp=true;net('')},down(){for(const c of by.values())c.emit('close');by.clear();setTimeout(()=>{if(S===me&&relays[i]===rl)start()},5000)},
+    const rl=relays[i]=relay(url,code,'/h/+',{up(){rl.ok=true;hostUp=true;net('')},down(){rl.ok=false;for(const c of by.values())c.emit('close');by.clear();setTimeout(()=>{if(S===me&&relays[i]===rl)start()},5000)},
       msg(id,m){ let c=by.get(id); if(!c){ if(m?.t!=='hi'||by.size>200)return; c=emitter({open:true,relay:true,send(o){rl.send('/c/'+id,o)},close(){this.open=false;by.delete(id)}}); by.set(id,c); onConn(c); } c.emit('data',m); }});
   }; start(); });
 }
@@ -752,13 +753,13 @@ function join(code,name){
 function dial(){
   const me=J; if(!me)return; clearTimeout(me.to);
   if(peer){peer.destroy();peer=null} me.rl?.close(); me.rl=null; me.conn=null; me.last=Date.now();
-  me.way=me.way||0; const way=me.way%3, got=c=>m=>{
+  me.way=me.way||0; const way=me.way%(RELAYS().length+1), got=c=>m=>{
     if(J!==me||me.conn!==c||!m)return; me.last=Date.now(); clearTimeout(me.to);
     if(m.t==='v'){ if(!me.ok){me.ok=true;show();try{history.replaceState(null,'','#'+me.code)}catch{}} me.fails=0; net(''); draw(m); }
     else if(m.t==='full')fail('โต๊ะเต็มแล้ว ('+MAX+' คน)');
     else if(m.t==='kick')fail('เจ้าของห้องเอาคุณออกจากโต๊ะแล้ว');
   };
-  me.to=setTimeout(()=>{if(J===me)retry()},way?9000:7000);
+  me.to=setTimeout(()=>{if(J===me)retry()},way?8000:7000);
   if(way===0){
     const mine=peer=new Peer(window.PEER_OPTS||{});
     mine.on('open',()=>{
@@ -779,7 +780,7 @@ function dial(){
 }
 function retry(){
   const me=J; if(!me||me.wait)return; clearTimeout(me.to);
-  if(!me.ok){ me.way=(me.way||0)+1; if(++me.fails>3)return fail(me.nf?'ไม่เจอโต๊ะ '+me.code+' เช็กรหัส หรือให้เจ้าของห้องเปิดหน้าเกมไว้':'ต่อเข้าโต๊ะไม่ได้ ลองสลับ Wi-Fi กับเน็ตมือถือแล้วเข้าใหม่'); }
+  if(!me.ok){ me.way=(me.way||0)+1; if(++me.fails>RELAYS().length)return fail(me.nf?'ไม่เจอโต๊ะ '+me.code+' เช็กรหัส หรือให้เจ้าของห้องเปิดหน้าเกมไว้':'ต่อเข้าโต๊ะไม่ได้ ลองสลับ Wi-Fi กับเน็ตมือถือแล้วเข้าใหม่'); }
   else{ net('หลุดจากโต๊ะ กำลังต่อใหม่…'); if(++me.fails>2)me.way++; }
   me.wait=setTimeout(()=>{me.wait=0;if(J===me)dial()},me.ok?2000:300);
 }
@@ -887,7 +888,7 @@ $('menuBody').onclick=e=>{
 };
 $('menuBody').onchange=e=>{ if(e.target.id==='mode'&&S){ S.mode=e.target.value; const fresh=S.phase==='bet'&&!S.seats.some(s=>s.bet); if(fresh){S.round--;toBet()}else push(); } };
 $('bMenu').onclick=()=>{if(v){menu();opt();$('dMenu').showModal()}};
-const opt=()=>{$('b3d').textContent=in3()?'สลับเป็นแบบ 2D':'สลับเป็นแบบ 3D';$('bSnd').textContent=mute?'เปิดเสียง':'ปิดเสียง'};
+const opt=()=>{const n=relays.filter(x=>x?.ok).length;$('link').textContent=!v.code?'':S?'การเชื่อมต่อ: ต่อตรง '+(peer?.open?'พร้อม':'ไม่พร้อม')+' · ทางสำรอง '+n+'/'+RELAYS().length:'การเชื่อมต่อ: '+((J?.way||0)%(RELAYS().length+1)?'ผ่านทางสำรอง':'ต่อตรง');$('b3d').textContent=in3()?'สลับเป็นแบบ 2D':'สลับเป็นแบบ 3D';$('bSnd').textContent=mute?'เปิดเสียง':'ปิดเสียง'};
 $('b3d').onclick=()=>{use3=!in3();store.set('pd-3d',use3);last={};mode3();if(G)G.reset();draw({...v,left:endAt?Math.max(0,endAt-Date.now()):-1});opt()};
 $('bSnd').onclick=()=>{mute=!mute;store.set('pd-mute',mute);opt()};
 $('bClose').onclick=()=>$('dMenu').close();
