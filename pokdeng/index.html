@@ -657,7 +657,7 @@ function openRelays(){
 }
 function closeRelays(){hostRl?.close();hostRl=null}
 function openHost(tries=0){
-  if(!tries)openRelays();
+  if(!tries){openRelays();try{history.replaceState(null,'','#'+S.code)}catch{}}
   if(typeof Peer==='undefined'){return net('เปิดห้องออนไลน์ไม่ได้ในหน้านี้')}
   if(!hostUp)net('กำลังเปิดห้อง…'); const mine=peer=new Peer(PRE+S.code,window.PEER_OPTS||{});
   peer.on('open',()=>{mine.id_ok=true;hostUp=true;net('');try{history.replaceState(null,'','#'+S.code)}catch{}});
